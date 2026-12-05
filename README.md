@@ -31,6 +31,10 @@ a4h/                      top folder (system ID)
 
 Each folder under `a4h/` is the starting folder of its own abapGit repository on the SAP system.
 
+The eleven abapGit repositories on the SAP system, all on the same remote and branch, labeled `monorepo`:
+
+![abapGit repository list with the eleven ZMONO_DEMO components](docs/images/abapgit-repositories.png)
+
 ## Components
 
 | Package               | Path                     | Content                              |
