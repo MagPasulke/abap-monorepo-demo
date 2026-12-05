@@ -238,7 +238,6 @@ CLASS zcl_mono_demo_pricing_engine IMPLEMENTATION.
     DATA lv_base TYPE ty_amount.
     DATA lv_price TYPE ty_amount.
     DATA lv_rate TYPE ty_rate.
-
     DATA lv_line_net TYPE ty_amount.
     DATA lv_line_list TYPE ty_amount.
     DATA lv_line_discount TYPE ty_amount.
