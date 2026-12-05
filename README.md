@@ -8,6 +8,8 @@ The SAP report `ZMONO_IMPORT` moved eleven ABAP packages from an SAP system into
 
 Selection screen of `ZMONO_IMPORT` on an ABAP Platform trial system (A4H):
 
+![Selection screen of ZMONO_IMPORT](docs/images/selection-screen.png)
+
 | Parameter    | Value                                                  |
 |--------------|--------------------------------------------------------|
 | Packages     | `$ZMONO_DEMO*`                                         |
@@ -16,6 +18,8 @@ Selection screen of `ZMONO_IMPORT` on an ABAP Platform trial system (A4H):
 | Top folder   | `a4h`                                                  |
 
 Result: 11 of 11 components imported, one commit per component, one pull request.
+
+![Result of ZMONO_IMPORT: 11 components pushed, pull request created](docs/images/import-result.png)
 
 ## Layout
 
