@@ -7,7 +7,7 @@ Targets are planned values the code base should reach over time. They are measur
 Source: [abaplint.app documentation](https://docs.abaplint.app/abaplint-app-documentation.pdf) (January 2026), chapters 5.3, 7 and 8.
 
 - **`rules`** must hold. Findings set a failed status on the pull request.
-- **`targetRules`** are goals. They sit next to `rules` in `abaplint.json`, do not fail the pull request and show up as observations (check `abaplint / observations`, neutral status). Developer and reviewer decide to fix or defer.
+- **`targetRules`** are goals. They sit next to `rules` in `abaplint.json`, do not fail the pull request and show up as observations (check `abaplint / observations`, neutral status, never failed). Developer and reviewer decide to fix or defer.
 - **Insights** are generated daily for the default branch only. The *Target Rules* page charts target findings over time; adding a target rule causes a spike. The *Method Length* and *Method Complexity* pages draw a target line and print "N of M methods (x%) fulfill the target".
 
 ## Chosen targets
@@ -28,6 +28,15 @@ The clean packages (CORE, CALC, TEXT, SHAPES, ORDER, MASTER) have zero target fi
 
 Missing unit tests have no abaplint rule. Track them on the Insights pages *Unit Tests* and *Lines vs Unit Tests* instead. The same holds for the UTILS hub class: use *Package Coupling*.
 
+## Which findings a pull request shows
+
+Observed on PR #3 (2026-12-05): observations list **all target findings in the files a pull request changes**, including findings that existed before. Findings in untouched files are not listed.
+
+- A pull request that changes only `abaplint.json` and docs: 0 observations.
+- A test commit that added one obsolete `ADD` in a clean CALC class and one blank line in the PRICING god class: 14 observations, the new `obsolete_statement` finding plus all 13 existing target findings of the PRICING class (5 × complexity, 5 × method length, 3 × database operation in loop). The test commit was reverted.
+
+The same run shows that abaplint.app applies the rule options inside `targetRules`: method length was reported against 65 statements, complexity against 10.
+
 ## Workflow
 
 1. A pull request shows target findings as observations. Fix them when touching the code, or defer.
@@ -37,5 +46,4 @@ Missing unit tests have no abaplint rule. Track them on the Insights pages *Unit
 ## Unverified
 
 - **Source of the method length / complexity target line.** The documentation does not say where `target_method_length` and `target_cyclomatic_complexity` (REST `/rest/stats/<owner>/<repo>`) come from. In four public repositories they match the `rules` settings: abapGit 110/25, abapOpenChecks 100/30, abaplint-sci-client and abap-opentelemetry 100/20 (rule enabled with defaults). None of them uses `targetRules`. Check after the first Insights run on `main`: target line 65 / 10 means `targetRules` wins, 100 / 20 means the values come from `rules`. In the second case, lower the `rules` values or remove the rules from `rules` to get a 65 / 10 line.
-- Rule options and `severity` inside `targetRules`: the [abaplint schema](https://schema.abaplint.org/schema.json) accepts full rule configurations there and `abaplint.json` validates against it, but how abaplint.app applies them has not been observed yet.
 - Insights may count methods differently than the local statistics above.
