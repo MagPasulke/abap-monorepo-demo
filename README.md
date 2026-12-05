@@ -53,14 +53,3 @@ The code is demo material for static analysis with [abaplint.app](https://abapli
 
 - **Clean, with unit tests:** CORE, CALC, TEXT, SHAPES, ORDER, MASTER
 - **Deliberately poor, no tests:** PRICING (god class with long, complex methods), UTILS (hub class the poor packages depend on), BILLING ↔ STOCK (package cycle), LEGACY (procedural reports and obsolete statements)
-
-Please do not "fix" these findings; they are the point of the demo.
-
-## Using a component in another system
-
-To pull a single component with abapGit, create an online repository for this URL and set in its repository settings:
-
-- Starting folder: `/a4h/zmono_demo_<name>/src/`
-- Folder logic: `PREFIX`
-
-`ZMONO_IMPORT` keeps the `.abapgit.xml` local on the source system, so the repository root carries no abapGit settings file.
