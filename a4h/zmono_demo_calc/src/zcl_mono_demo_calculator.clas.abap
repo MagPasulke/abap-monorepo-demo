@@ -5,7 +5,8 @@ ENDCLASS.
 
 CLASS zcl_mono_demo_calculator IMPLEMENTATION.
   METHOD zif_mono_demo_calculator~add.
-    result = a + b.
+    result = a.
+    ADD b TO result.
   ENDMETHOD.
 
   METHOD zif_mono_demo_calculator~subtract.
