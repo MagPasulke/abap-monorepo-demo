@@ -57,3 +57,5 @@ The code is demo material for static analysis with [abaplint.app](https://abapli
 
 - **Clean, with unit tests:** CORE, CALC, TEXT, SHAPES, ORDER, MASTER
 - **Deliberately poor, no tests:** PRICING (god class with long, complex methods), UTILS (hub class the poor packages depend on), BILLING ↔ STOCK (package cycle), LEGACY (procedural reports and obsolete statements)
+
+`abaplint.json` is the abaplint default configuration (all rules enabled) with one change: `files` points to `/a4h/**/*.*`, because the default only scans `/src/`. Insights for the default branch: [abaplint.app/stats/MagPasulke/abap-monorepo-demo](https://abaplint.app/stats/MagPasulke/abap-monorepo-demo).
