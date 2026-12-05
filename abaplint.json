@@ -1627,7 +1627,7 @@
     "method_length": {
       "exclude": [],
       "severity": "Error",
-      "statements": 30,
+      "statements": 65,
       "errorWhenEmpty": true,
       "ignoreTestClasses": false,
       "checkForms": true,

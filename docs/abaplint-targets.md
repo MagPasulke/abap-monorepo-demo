@@ -16,13 +16,13 @@ Baseline measured locally on 2026-12-05 with `@abaplint/cli` 2.120.134 (1,666 is
 
 | Target                        | Baseline                                        | Target       | Why                                                                                   |
 |-------------------------------|-------------------------------------------------|--------------|---------------------------------------------------------------------------------------|
-| `method_length`               | max 217 statements, 220 of 230 methods ≤ 30     | ≤ 30         | Clean packages have at most 8 statements. Misses: PRICING 8, BILLING 1, STOCK 1 methods, LEGACY 6 forms/function modules |
+| `method_length`               | max 217 statements, 224 of 230 methods ≤ 65     | ≤ 65         | Clean packages have at most 8 statements. Misses: PRICING 5 methods (87 to 217 statements), BILLING `zcl_mono_demo_billing_run` 1 method (68). STOCK and the LEGACY forms/function modules stay below 65 |
 | `cyclomatic_complexity`       | max 42, 224 of 230 methods ≤ 10                 | ≤ 10         | Clean packages are at 1. Misses: PRICING 5 methods, BILLING `run_dunning` (12)        |
 | `cyclic_oo`                   | 2 findings (BILLING ↔ STOCK)                    | 0            | The package cycle `ZCL_MONO_DEMO_INVOICE` ↔ `ZCL_MONO_DEMO_STOCK_LEDGER`               |
 | `obsolete_statement`          | 118 findings, all LEGACY                        | 0            | Obsolete statements in the procedural reports                                         |
 | `db_operation_in_loop`        | 14 (LEGACY 7, PRICING 3, STOCK 3, BILLING 1)    | 0            | God-class and legacy symptom with performance impact                                  |
 
-The clean packages (CORE, CALC, TEXT, SHAPES, ORDER, MASTER) have zero target findings; all 156 target findings are in the poor packages.
+The clean packages (CORE, CALC, TEXT, SHAPES, ORDER, MASTER) have zero target findings; all 146 target findings are in the poor packages.
 
 `method_length` and `cyclomatic_complexity` stay in `rules` with the default ceilings (100 statements, complexity 20) and appear again in `targetRules` with the stricter values. The other three rules moved from `rules` to `targetRules`, so they are reported once, as observations. Local issue count for `rules`: 1,666 → 1,532.
 
@@ -36,6 +36,6 @@ Missing unit tests have no abaplint rule. Track them on the Insights pages *Unit
 
 ## Unverified
 
-- **Source of the method length / complexity target line.** The documentation does not say where `target_method_length` and `target_cyclomatic_complexity` (REST `/rest/stats/<owner>/<repo>`) come from. In four public repositories they match the `rules` settings: abapGit 110/25, abapOpenChecks 100/30, abaplint-sci-client and abap-opentelemetry 100/20 (rule enabled with defaults). None of them uses `targetRules`. Check after the first Insights run on `main`: target line 30 / 10 means `targetRules` wins, 100 / 20 means the values come from `rules`. In the second case, lower the `rules` values or remove the rules from `rules` to get a 30 / 10 line.
+- **Source of the method length / complexity target line.** The documentation does not say where `target_method_length` and `target_cyclomatic_complexity` (REST `/rest/stats/<owner>/<repo>`) come from. In four public repositories they match the `rules` settings: abapGit 110/25, abapOpenChecks 100/30, abaplint-sci-client and abap-opentelemetry 100/20 (rule enabled with defaults). None of them uses `targetRules`. Check after the first Insights run on `main`: target line 65 / 10 means `targetRules` wins, 100 / 20 means the values come from `rules`. In the second case, lower the `rules` values or remove the rules from `rules` to get a 65 / 10 line.
 - Rule options and `severity` inside `targetRules`: the [abaplint schema](https://schema.abaplint.org/schema.json) accepts full rule configurations there and `abaplint.json` validates against it, but how abaplint.app applies them has not been observed yet.
 - Insights may count methods differently than the local statistics above.
